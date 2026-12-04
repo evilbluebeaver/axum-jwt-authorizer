@@ -72,17 +72,17 @@ mod aide {
 
     impl<T> OperationInput for JwtClaims<T> {
         fn operation_input(ctx: &mut GenContext, operation: &mut Operation) {
-            let s = ctx.schema.subschema_for::<String>();
+            let schema = ctx.schema.subschema_for::<String>();
             add_parameters(
                 ctx,
                 operation,
                 [Parameter::Header {
                     parameter_data: ParameterData {
                         name: "Authorization".to_string(),
-                        description: Some("Jwt Bearer token".to_string()),
+                        description: Some("JWT bearer token".to_string()),
                         required: true,
                         format: ParameterSchemaOrContent::Schema(SchemaObject {
-                            json_schema: s,
+                            json_schema: schema,
                             example: None,
                             external_docs: None,
                         }),

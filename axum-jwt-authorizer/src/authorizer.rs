@@ -152,7 +152,7 @@ where
                 }
             }
             KeySourceType::Secret(secret) => {
-                let key = DecodingKey::from_secret(secret.as_bytes());
+                let key = DecodingKey::from_secret(secret.as_bytes())?;
                 Authorizer {
                     key_source: KeySource::SingleKeySource(Arc::new(KeyData {
                         kid: None,

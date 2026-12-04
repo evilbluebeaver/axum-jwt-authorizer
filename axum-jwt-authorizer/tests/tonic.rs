@@ -3,7 +3,7 @@ use std::{sync::Once, task::Poll};
 use axum::extract::Request;
 use futures_core::future::BoxFuture;
 use http::header::AUTHORIZATION;
-use jwt_authorizer::{layer::AuthorizationService, IntoLayer, JwtAuthorizer, Validation};
+use axum_jwt_authorizer::{layer::AuthorizationService, IntoLayer, JwtAuthorizer, Validation};
 use serde::{Deserialize, Serialize};
 use tonic::{server::NamedService, server::UnaryService, IntoRequest, Status};
 use tower::{buffer::Buffer, Service};
@@ -95,7 +95,7 @@ fn init_test() {
     INITIALIZED.call_once(|| {
         tracing_subscriber::registry()
             .with(tracing_subscriber::EnvFilter::new(
-                std::env::var("RUST_LOG").unwrap_or_else(|_| "info,jwt-authorizer=debug,tower_http=debug".into()),
+                std::env::var("RUST_LOG").unwrap_or_else(|_| "info,axum_jwt_authorizer=debug,tower_http=debug".into()),
             ))
             .with(tracing_subscriber::fmt::layer())
             .init();

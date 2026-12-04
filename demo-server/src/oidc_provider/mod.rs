@@ -4,7 +4,7 @@ use josekit::jwk::{
     Jwk,
 };
 use jsonwebtoken::{encode, Algorithm, EncodingKey, Header};
-use jwt_authorizer::{NumericDate, OneOrArray, RegisteredClaims};
+use axum_jwt_authorizer::{NumericDate, OneOrArray, RegisteredClaims};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{thread, time::Duration};

@@ -49,6 +49,7 @@ fn get_valid_algs(key: &Jwk) -> Vec<Algorithm> {
             ],
             AlgorithmParameters::OctetKey(_) => vec![Algorithm::EdDSA],
             AlgorithmParameters::OctetKeyPair(_) => vec![Algorithm::HS256, Algorithm::HS384, Algorithm::HS512],
+            _ => vec![],
         }
     }
 }

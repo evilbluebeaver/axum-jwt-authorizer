@@ -26,11 +26,6 @@ pub struct Validation {
     /// Defaults to `None`.
     pub iss: Option<Vec<String>>,
 
-    /// Whether to validate the JWT signature. Very insecure to turn that off!
-    ///
-    /// Defaults to true.
-    pub validate_signature: bool,
-
     /// Accepted algorithms
     ///
     /// If empty anly the algorithms matching key will be authorized
@@ -79,14 +74,6 @@ impl Validation {
         self
     }
 
-    /// Whether to validate the JWT cryptographic signature
-    /// Very insecure to turn that off, only do it if you know what you're doing.
-    pub fn disable_validation(mut self) -> Self {
-        self.validate_signature = false;
-
-        self
-    }
-
     /// Authorized algorithms.
     ///
     /// If no algs are supplied default algs for the key will be used
@@ -109,25 +96,21 @@ impl Validation {
         let aud = self.aud.clone().map(HashSet::from_iter);
         let iss = self.iss.clone().map(HashSet::from_iter);
 
-        let mut jwt_validation = jsonwebtoken::Validation::default();
-
-        jwt_validation.required_spec_claims = required_claims;
-        jwt_validation.leeway = self.leeway;
-        jwt_validation.validate_exp = self.validate_exp;
-        jwt_validation.validate_nbf = self.validate_nbf;
-        jwt_validation.iss = iss;
-        jwt_validation.aud = aud;
-        jwt_validation.sub = None;
-        jwt_validation.algorithms = if self.algs.is_empty() {
-            default_algs.to_owned()
-        } else {
-            self.algs.clone()
-        };
-        if !self.validate_signature {
-            jwt_validation.insecure_disable_signature_validation();
+        jsonwebtoken::Validation {
+            required_spec_claims: required_claims,
+            leeway: self.leeway,
+            validate_exp: self.validate_exp,
+            validate_nbf: self.validate_nbf,
+            iss,
+            aud,
+            sub: None,
+            algorithms: if self.algs.is_empty() {
+                default_algs.to_owned()
+            } else {
+                self.algs.clone()
+            },
+            ..Default::default()
         }
-
-        jwt_validation
     }
 }
 
@@ -142,7 +125,6 @@ impl Default for Validation {
             iss: None,
             aud: None,
 
-            validate_signature: true,
             algs: vec![],
         }
     }

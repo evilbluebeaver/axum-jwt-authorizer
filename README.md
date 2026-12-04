@@ -1,10 +1,10 @@
-# jwt-authorizer
+# axum-jwt-authorizer
 
 JWT authorizer Layer for Axum.
 
-[![Build status](https://github.com/cduvray/jwt-authorizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tokio-rs/cduvray/jwt-authorizer/workflows/ci.yml)
-[![Crates.io](https://img.shields.io/crates/v/jwt-authorizer)](https://crates.io/crates/jwt-authorizer)
-[![Documentation](https://docs.rs/jwt-authorizer/badge.svg)](https://docs.rs/jwt-authorizer)
+[![Build status](https://github.com/evilbluebeaver/jwt-authorizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evilbluebeaver/jwt-authorizer/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/axum-jwt-authorizer)](https://crates.io/crates/axum-jwt-authorizer)
+[![Documentation](https://docs.rs/axum-jwt-authorizer/badge.svg)](https://docs.rs/axum-jwt-authorizer)
 
 ## Features
 
@@ -23,7 +23,7 @@ JWT authorizer Layer for Axum.
 
 ## Usage
 
-See documentation of the [`jwt-authorizer`](./jwt-authorizer/docs/README.md) module or the [`demo-server`](./demo-server/) example.
+See documentation of the [`axum-jwt-authorizer`](./axum-jwt-authorizer/docs/README.md) module or the [`demo-server`](./demo-server/) example.
 
 ## Development
 

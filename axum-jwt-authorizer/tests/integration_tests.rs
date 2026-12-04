@@ -10,7 +10,7 @@ use std::{
 
 use axum::{body::Body, response::Response, routing::get, Json, Router};
 use http::{header::AUTHORIZATION, Request, StatusCode};
-use jwt_authorizer::{IntoLayer, JwtAuthorizer, JwtClaims, Refresh, RefreshStrategy, Validation};
+use axum_jwt_authorizer::{IntoLayer, JwtAuthorizer, JwtClaims, Refresh, RefreshStrategy, Validation};
 use lazy_static::lazy_static;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -116,7 +116,7 @@ fn init_test() {
     INITIALIZED.call_once(|| {
         tracing_subscriber::registry()
             .with(tracing_subscriber::EnvFilter::new(
-                std::env::var("RUST_LOG").unwrap_or_else(|_| "info,jwt-authorizer=debug,tower_http=debug".into()),
+                std::env::var("RUST_LOG").unwrap_or_else(|_| "info,axum_jwt_authorizer=debug,tower_http=debug".into()),
             ))
             .with(tracing_subscriber::fmt::layer())
             .init();

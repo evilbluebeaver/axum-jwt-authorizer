@@ -1,7 +1,7 @@
 //! Demo server - for demo and testing purposes
 
 use axum::{routing::get, Router};
-use jwt_authorizer::{
+use axum_jwt_authorizer::{
     error::InitError, AuthError, Authorizer, IntoLayer, JwtAuthorizer, JwtClaims, Refresh, RefreshStrategy,
 };
 use serde::Deserialize;
@@ -23,7 +23,7 @@ struct User {
 async fn main() -> Result<(), InitError> {
     tracing_subscriber::registry()
         .with(tracing_subscriber::EnvFilter::new(
-            std::env::var("RUST_LOG").unwrap_or_else(|_| "info,jwt_authorizer=debug,tower_http=debug".into()),
+            std::env::var("RUST_LOG").unwrap_or_else(|_| "info,axum_jwt_authorizer=debug,tower_http=debug".into()),
         ))
         .with(tracing_subscriber::fmt::layer())
         .init();

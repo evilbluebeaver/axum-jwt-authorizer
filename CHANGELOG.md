@@ -5,7 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.16.0 (2026-12-04) 
+
+- BREAKING: crate renamed to `axum-jwt-authorizer` (fork of [cduvray/jwt-authorizer](https://github.com/cduvray/jwt-authorizer))
+
+- BREAKING: axum updated (0.7 -> 0.8)
+- BREAKING: `Validation::disable_validation()` and `Validation::validate_signature` removed (no longer supported by jsonwebtoken 12)
+- BREAKING: TLS features removed (`default-tls`, `native-tls`, `native-tls-vendored`, `native-tls-alpn`, `rustls-tls`, `rustls-tls-manual-roots`, `rustls-tls-webpki-roots`, `rustls-tls-native-roots`)
+  - reqwest always uses rustls with the aws-lc-rs provider (same backend as jsonwebtoken)
+- optional `aide` feature: `JwtClaims` documents the `Authorization` header in generated OpenAPI specs
+- `Option<JwtClaims<T>>` can be used as an extractor (axum `OptionalFromRequestParts`)
+- jwks refresh errors report the HTTP error status of the jwks endpoint (ref cduvray/jwt-authorizer#59, cduvray/jwt-authorizer#55)
+- `tracing-subscriber` moved to dev-dependencies (fixes cduvray/jwt-authorizer#57)
+- jsonwebtoken updated (9.3 -> 12.0) with the `aws_lc_rs` crypto backend
+- reqwest 0.13, tonic 0.14, thiserror 2.0
+- unused `tower-http` dependency removed
 
 ## 0.15.0 (2024-08-26)
 

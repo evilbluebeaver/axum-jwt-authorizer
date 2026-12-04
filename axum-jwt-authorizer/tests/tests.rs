@@ -13,7 +13,7 @@ mod tests {
     };
     use http::{header, HeaderValue};
     use jsonwebtoken::Algorithm;
-    use jwt_authorizer::{
+    use axum_jwt_authorizer::{
         authorizer::Authorizer,
         layer::{AuthorizationLayer, JwtSource},
         validation::Validation,
@@ -246,14 +246,6 @@ mod tests {
     // ---------------------
     #[tokio::test]
     async fn validate_signature() {
-        let response = make_proteced_request(
-            JwtAuthorizer::from_rsa_pem("../config/rsa-public1.pem")
-                .validation(Validation::new().aud(&["aud1"]).disable_validation()),
-            common::JWT_EC2_OK,
-        )
-        .await;
-        assert_eq!(response.status(), StatusCode::OK);
-
         let response = make_proteced_request(
             JwtAuthorizer::from_rsa_pem("../config/rsa-public1.pem").validation(Validation::new()),
             common::JWT_EC2_OK,

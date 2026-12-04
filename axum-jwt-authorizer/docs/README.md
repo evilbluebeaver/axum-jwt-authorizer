@@ -1,4 +1,4 @@
-# jwt-authorizer
+# axum-jwt-authorizer
 
 JWT authoriser Layer for Axum and Tonic.
 
@@ -21,7 +21,7 @@ JWT authoriser Layer for Axum and Tonic.
 ## Usage Example
 
 ```rust
-# use jwt_authorizer::{AuthError, Authorizer, JwtAuthorizer, JwtClaims, RegisteredClaims, IntoLayer};
+# use axum_jwt_authorizer::{AuthError, Authorizer, JwtAuthorizer, JwtClaims, RegisteredClaims, IntoLayer};
 # use axum::{routing::get, Router};
 # use serde::Deserialize;
 # use tokio::net::TcpListener;
@@ -57,10 +57,10 @@ Validation configuration object.
 
 If no validation configuration is provided default values will be applyed.
 
-docs: [`jwt-authorizer::Validation`]
+docs: [`axum_jwt_authorizer::Validation`]
 
 ```rust
-# use jwt_authorizer::{JwtAuthorizer, Validation};
+# use axum_jwt_authorizer::{JwtAuthorizer, Validation};
 # use serde_json::Value;
 
 let validation = Validation::new()
@@ -85,7 +85,7 @@ Example:
 
 ```rust
 
-    use jwt_authorizer::{JwtAuthorizer};
+    use axum_jwt_authorizer::{JwtAuthorizer};
     use serde::Deserialize;
 
     // Authorized entity, struct deserializable from JWT claims
@@ -107,6 +107,6 @@ By default the jwks keys are reloaded when a request token is signed with a key 
 - [`JwtAuthorizer::no_refresh()`] configures one and unique reload of jwks keys
 - [`JwtAuthorizer::refresh(refresh_configuration)`] allows to define a finer configuration for jwks refreshing, for more details see the documentation of `Refresh` struct.
 
-[`jwt-authorizer::Validation`]: https://docs.rs/jwt-authorizer/latest/jwt_authorizer/validation/struct.Validation.html
-[`JwtAuthorizer::no_refresh()`]: https://docs.rs/jwt-authorizer/latest/jwt_authorizer/layer/struct.JwtAuthorizer.html#method.no_refresh
-[`JwtAuthorizer::refresh(refresh_configuration)`]: https://docs.rs/jwt-authorizer/latest/jwt_authorizer/layer/struct.JwtAuthorizer.html#method.refresh
+[`axum_jwt_authorizer::Validation`]: https://docs.rs/axum-jwt-authorizer/latest/axum_jwt_authorizer/validation/struct.Validation.html
+[`JwtAuthorizer::no_refresh()`]: https://docs.rs/axum-jwt-authorizer/latest/axum_jwt_authorizer/layer/struct.JwtAuthorizer.html#method.no_refresh
+[`JwtAuthorizer::refresh(refresh_configuration)`]: https://docs.rs/axum-jwt-authorizer/latest/axum_jwt_authorizer/layer/struct.JwtAuthorizer.html#method.refresh
