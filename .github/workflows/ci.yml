@@ -24,9 +24,9 @@ jobs:
         run: cargo test -p axum-jwt-authorizer
 
       - name: Verify package layout and validity
-        run: cargo package
+        run: cargo package -p axum-jwt-authorizer
 
       - name: Run cargo publish
-        run: cargo publish
+        run: cargo publish -p axum-jwt-authorizer
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}
