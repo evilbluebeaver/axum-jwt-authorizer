@@ -1,10 +1,10 @@
 use axum::{routing::get, Json, Router};
+use axum_jwt_authorizer::{NumericDate, OneOrArray, RegisteredClaims};
 use josekit::jwk::{
     alg::{ec::EcCurve, ec::EcKeyPair, ed::EdKeyPair, rsa::RsaKeyPair},
     Jwk,
 };
 use jsonwebtoken::{encode, Algorithm, EncodingKey, Header};
-use axum_jwt_authorizer::{NumericDate, OneOrArray, RegisteredClaims};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{thread, time::Duration};
@@ -95,13 +95,7 @@ fn build_header(alg: Algorithm, kid: &str) -> Header {
         typ: Some("JWT".to_string()),
         alg,
         kid: Some(kid.to_owned()),
-        cty: None,
-        jku: None,
-        jwk: None,
-        x5u: None,
-        x5c: None,
-        x5t: None,
-        x5t_s256: None,
+        ..Default::default()
     }
 }
 
