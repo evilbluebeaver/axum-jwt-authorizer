@@ -27,7 +27,7 @@ See documentation of the [`axum-jwt-authorizer`](./axum-jwt-authorizer/docs/READ
 
 ## Development
 
-Minimum supported Rust version is 1.75.
+Minimum supported Rust version is 1.88.
 
 ## Contributing
 

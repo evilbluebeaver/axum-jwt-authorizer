@@ -3,6 +3,7 @@ name = "axum-jwt-authorizer"
 description = "jwt authorizer middleware for axum and tonic"
 version = "0.16.0"
 edition = "2021"
+rust-version = "1.88"
 authors = ["cduvray <c_duvray@proton.me>", "Kirill Kinduk <evilbluebeaver@gmail.com>"]
 license = "MIT"
 readme = "docs/README.md"

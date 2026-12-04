@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 0.16.0 (2026-12-04) 
 
 - BREAKING: crate renamed to `axum-jwt-authorizer` (fork of [cduvray/jwt-authorizer](https://github.com/cduvray/jwt-authorizer))
+- BREAKING: MSRV is bumped to 1.88 (required by jsonwebtoken 12 and tonic 0.14)
 
 - BREAKING: axum updated (0.7 -> 0.8)
 - BREAKING: `Validation::disable_validation()` and `Validation::validate_signature` removed (no longer supported by jsonwebtoken 12)
